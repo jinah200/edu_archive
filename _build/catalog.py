@@ -50,8 +50,6 @@ C = [
 ]
 INTROS = [("사회.html","intro-social","사회"),("글쓰기-교육.html","intro-korean","국어·글쓰기"),("과학.html","intro-science","과학"),("창체.html","intro-arts","예체능")]
 LINKS = [
-("마음 쉼터","https://jinah200.github.io/maeum/","생활·인성","학생 마음 쉼터 (별도 사이트)"),
-("조선 인물 인터뷰","https://chosunchat.ai.studio/","사회","조선 인물과 대화하는 AI 챗봇 (AI Studio)"),
 ("영상 감상 후기 남기기","https://script.google.com/macros/s/AKfycbzVpkbHAHfl1R-Odlox8WU1hiJsfmSVmwmj5HOfxyWRsr8EUy2mAGMx18B8T0UjRWzsDQ/exec","국어·글쓰기","구글 Apps Script 웹앱"),
 ("감정 기록기","https://script.google.com/macros/s/AKfycbwTqKcwQVBOdggMqXejL1V5PqoSBwc3vZ8E36Oj5OJebdfyzcIW1BWkbrfDcVAnG4F-/exec","생활·인성","구글 Apps Script 웹앱"),
 ]
@@ -69,3 +67,9 @@ ICONS = {
 "career-pictogram":"🚸","friendship-bibimbap":"🍲",
 "마음 쉼터":"🌼","조선 인물 인터뷰":"🎎","영상 감상 후기 남기기":"🎬","감정 기록기":"🌈",
 }
+
+FEATURED = [
+ ("maeum","마음쉼터","https://jinah200.github.io/maeum/","🌼","숲속 마을에서 내 모습을 꾸미고, 오늘의 마음을 편하게 털어놓는 온라인 마음쉼터예요.","생활·인성"),
+ ("chosun-talk","조선 타임머신 톡","https://chosunchat.ai.studio/","🏯","1대 태조부터 27대 순종까지, 조선 임금님과 직접 대화하며 실록 속 역사를 배워요.","역사"),
+ ("socrates-talk","소크라테스 톡","https://socratess123.ai.studio/","🦉","소크라테스와 묻고 답하며 내 생각을 깊고 단단하게 키워요.","생각·토론"),
+]

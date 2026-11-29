@@ -142,6 +142,51 @@ section.subject{padding-block:26px 6px}
 footer{margin-top:44px;padding-block:22px 40px;border-top:3px dashed var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .theme{font:inherit;font-size:14px;background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
 
+/* 썸네일 */
+.thumb{position:relative;display:block;margin:0 0 6px;border-radius:14px;overflow:hidden;border:2px solid var(--line);aspect-ratio:16/10;background:var(--cl)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .3s ease}
+.card:hover .thumb img{transform:scale(1.04)}
+.thumb + .top{margin-top:-34px;padding-left:10px;position:relative;z-index:1}
+.thumb + .top .icon{box-shadow:0 3px 0 var(--line)}
+.thumb + .top .tag{margin-top:26px}
+.card .done{position:absolute;top:10px;right:10px;z-index:2;background:var(--card);color:#d33c3c;border:3px double #d33c3c;border-radius:50%;width:54px;height:54px;display:grid;place-items:center;font-family:var(--display);font-size:13px;line-height:1.1;text-align:center;transform:rotate(-14deg)}
+
+/* 새로 나온 AI 친구들 */
+.feature{padding-block:26px 4px}
+.fhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.fhead h2{margin:0;font-family:var(--display);font-weight:400;font-size:30px}
+.new{font-family:var(--display);font-size:14px;color:#fff;background:#e0587a;border-radius:8px;padding:3px 9px;transform:rotate(-6deg)}
+.fhead p{margin:0;color:var(--muted);flex-basis:100%}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.fcard{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;padding:14px 14px 18px;background:var(--card);border:3px solid var(--c);border-radius:26px;text-decoration:none;box-shadow:0 6px 0 var(--c);transition:transform .15s ease}
+.fcard:hover{transform:translateY(-5px) rotate(var(--hov,-.6deg))}
+.fcard .thumb{border-color:var(--cl);border-width:3px;border-radius:18px}
+.fcard .ft{display:flex;align-items:center;gap:10px;padding:0 4px}
+.fcard .ficon{font-size:30px}
+.fcard h3{margin:0;font-family:var(--display);font-weight:400;font-size:25px}
+.fcard .ftag{margin-left:auto;font-family:var(--display);font-size:13px;color:var(--c);background:var(--cl);border-radius:999px;padding:2px 10px}
+.fcard p{margin:0;padding:0 4px;color:var(--muted);font-size:15.5px}
+.fcard .go{align-self:flex-start;margin:4px 4px 0;font-family:var(--display);font-size:16px;color:#fff;background:var(--c);border-radius:999px;padding:7px 16px}
+
+/* 역사 탐험관 */
+.hist{margin-top:30px;padding:24px clamp(14px,3vw,30px) 28px;background:var(--card);border:3px solid var(--s1);border-radius:28px;box-shadow:0 6px 0 var(--s1l);--c:var(--s1);--cl:var(--s1l)}
+.hist .fhead h2{color:var(--s1)}
+.passport{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;border:2px dashed var(--s1);border-radius:16px;background:var(--s1l)}
+.passport b{font-family:var(--display);font-weight:400;font-size:17px}
+.passport .seals{display:flex;gap:5px;flex-wrap:wrap}
+.passport .seals i{width:22px;height:22px;border-radius:50%;border:2px dashed var(--muted);opacity:.5;font-style:normal;font-size:12px;display:grid;place-items:center}
+.passport .seals i.on{border:2px solid #d33c3c;background:#fff0f0;opacity:1}
+.passport small{color:var(--muted)}
+.timeline{position:relative;display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin-bottom:14px;scrollbar-width:none}
+.timeline::-webkit-scrollbar{display:none}
+.era{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:0;font:inherit;text-align:left;cursor:pointer;padding:8px 14px;border-radius:16px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.era b{font-family:var(--display);font-weight:400;font-size:16px}
+.era small{font-size:12px;color:var(--muted)}
+.era[aria-pressed="true"]{background:var(--s1);border-color:var(--s1);color:#fff}
+.era[aria-pressed="true"] small{color:#fff;opacity:.85}
+.eralabel{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:8px 0 -4px;font-family:var(--display);font-size:20px;color:var(--s1)}
+.eralabel small{font-family:var(--body);font-size:13px;color:var(--muted)}
+
 @media (max-width:520px){
   .board{border-width:9px;padding-top:20px}
   .icon{width:50px;height:50px;font-size:26px}
@@ -167,6 +212,8 @@ footer{margin-top:44px;padding-block:22px 40px;border-top:3px dashed var(--line)
     <i class="chalk w"></i><i class="chalk p"></i><i class="chalk y"></i>
   </div>
 </header>
+
+<div class="wrap" id="top"></div>
 
 <div class="controls">
   <div class="wrap">
@@ -195,27 +242,27 @@ const SUBJECTS = [
   {key:"수업도구", n:8, icon:"🧰"},
 ];
 const all = [...DATA.items, ...DATA.links];
-let current = "전체";
+const bySlug = Object.fromEntries(DATA.items.map(it=>[it.slug,it]));
+let current = "전체", era = "all";
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const vars = n => `--c:var(--s${n});--cl:var(--s${n}l)`;
+const stamps = (()=>{ try{ return JSON.parse(localStorage.getItem("oc-stamps")||"{}"); }catch(e){ return {}; } })();
 
 (function(){
   const d = new Date(), days = "일월화수목금토";
   $("#today").textContent = `${d.getMonth()+1}월 ${d.getDate()}일 ${days[d.getDay()]}요일`;
 })();
-$("#stats").innerHTML = `<span><b>${DATA.items.length}</b>개 활동</span><span><b>${DATA.links.length}</b>개 바로가기</span><span><b>${SUBJECTS.length}</b>개 과목</span>`;
+$("#stats").innerHTML = `<span><b>${DATA.items.length + DATA.featured.length}</b>개 활동</span><span><b>${DATA.history.length + DATA.extHistory.length}</b>개 역사 탐험</span><span><b>${SUBJECTS.length}</b>개 과목</span>`;
 
-function chips(){
-  const list = [{key:"전체",icon:"🏫"}, ...SUBJECTS];
-  $("#chips").innerHTML = list.map(s=>`<button class="chip" type="button" aria-pressed="${s.key===current}" data-k="${esc(s.key)}" style="${s.n?vars(s.n):""}">${s.icon} ${esc(s.key)}</button>`).join("");
-  $("#chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{current=b.dataset.k;chips();render();});
-}
+function thumb(it){ return it.thumb ? `<span class="thumb"><img src="${esc(it.thumb)}" alt="" loading="lazy" width="640" height="400"></span>` : ""; }
 function card(it, i){
   const tag = it.sub || (it.external ? "바로가기" : "");
   const target = it.external ? ' target="_blank" rel="noopener"' : "";
   const tilt = ((i*37)%7-3)+"deg", hov = (i%2? .6 : -.6)+"deg";
   return `<a class="card" href="${esc(it.url)}"${target} style="--tilt:${tilt};--hov:${hov}">
+    ${stamps[it.slug] ? `<span class="done" title="퀴즈 도장을 받았어요">참 잘<br>했어요</span>` : ""}
+    ${thumb(it)}
     <div class="top"><span class="icon" aria-hidden="true">${it.icon||"📘"}</span>${tag?`<span class="tag">${esc(tag)}</span>`:""}</div>
     <h3>${esc(it.title)}</h3>
     <p>${esc(it.desc)}</p>
@@ -223,19 +270,56 @@ function card(it, i){
     ${it.external ? `<div class="ext">↗ 새 창에서 열려요</div>` : ""}
   </a>`;
 }
+const FCOLORS = {"maeum":7, "chosun-talk":1, "socrates-talk":3};
+function featured(){
+  return `<section class="feature" aria-labelledby="f-h"><div class="fhead"><h2 id="f-h">✨ 새로 나온 AI 친구들</h2><span class="new">NEW</span><p>똑지나쌤이 새로 만든 대화형 앱이에요. 눌러서 바로 만나 보세요!</p></div>
+  <div class="fgrid">${DATA.featured.map((f,i)=>`<a class="fcard" href="${esc(f.url)}" target="_blank" rel="noopener" style="${vars(FCOLORS[f.slug]||2)};--hov:${i%2?.6:-.6}deg">
+    ${thumb(f)}
+    <div class="ft"><span class="ficon" aria-hidden="true">${f.icon}</span><h3>${esc(f.title)}</h3><span class="ftag">${esc(f.tag)}</span></div>
+    <p>${esc(f.desc)}</p><span class="go">바로 열기 ↗</span></a>`).join("")}</div></section>`;
+}
+function historyBox(){
+  const got = DATA.history.filter(s=>stamps[s]).length;
+  const seals = DATA.history.map(s=>`<i class="${stamps[s]?"on":""}" title="${esc(bySlug[s].title)}">${stamps[s]?"💮":""}</i>`).join("");
+  const eras = [{key:"all",name:"전체 보기",icon:"🗺️",span:"모든 시대"}, ...DATA.eras];
+  const tl = eras.map(e=>`<button class="era" type="button" aria-pressed="${e.key===era}" data-e="${e.key}"><b>${e.icon} ${esc(e.name)}</b><small>${esc(e.span)}</small></button>`).join("");
+  let cards = "", i = 0;
+  for (const e of DATA.eras){
+    if (era!=="all" && era!==e.key) continue;
+    const list = [...DATA.history.map(s=>bySlug[s]).filter(it=>it.era===e.key), ...DATA.extHistory.filter(x=>x.era===e.key)];
+    if (!list.length) continue;
+    cards += list.map(it=>card({...it, sub: e.icon+" "+e.name}, i++)).join("");
+  }
+  return `<section class="hist" id="history" aria-labelledby="h-h"><div class="fhead"><h2 id="h-h">🏛️ 역사 탐험관</h2><p>시대를 골라 차례대로 탐험해 보세요. 웹앱 안에서 퀴즈 세 문제를 모두 맞히면 도장을 받아요.</p></div>
+    <div class="passport"><b>📘 나의 역사 탐험 여권</b><span class="seals">${seals}</span><small>${got} / ${DATA.history.length}개 도장</small></div>
+    <div class="timeline" role="group" aria-label="시대 고르기">${tl}</div>
+    <div class="grid">${cards}</div></section>`;
+}
+function renderTop(){
+  const q = $("#q").value.trim();
+  $("#top").innerHTML = q ? "" : featured() + historyBox();
+  $("#top").querySelectorAll(".era").forEach(b=>b.onclick=()=>{era=b.dataset.e;renderTop();});
+}
+function chips(){
+  const list = [{key:"전체",icon:"🏫"}, ...SUBJECTS];
+  $("#chips").innerHTML = list.map(s=>`<button class="chip" type="button" aria-pressed="${s.key===current}" data-k="${esc(s.key)}" style="${s.n?vars(s.n):""}">${s.icon} ${esc(s.key)}</button>`).join("");
+  $("#chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{current=b.dataset.k;chips();render();});
+}
 function render(){
   const q = $("#q").value.trim().toLowerCase();
   const match = it => !q || [it.title,it.desc,it.sub,it.subject].join(" ").toLowerCase().includes(q);
   let html = "";
   for (const s of SUBJECTS){
     if (current!=="전체" && current!==s.key) continue;
-    const list = all.filter(it=>it.subject===s.key && match(it));
+    const list = all.filter(it=>it.subject===s.key && (q || !it.era) && match(it));
     if (!list.length) continue;
     const intro = DATA.intros[s.key] && !q ? `<a class="intro" href="${DATA.intros[s.key]}">이 과목 소개 보기 →</a>` : "";
-    html += `<section class="subject" style="${vars(s.n)}"><div class="shead"><span class="badge" aria-hidden="true">${s.icon}</span><h2>${esc(s.key)}</h2><span class="count">${list.length}</span>${intro}</div>
+    const hnote = s.key==="사회" && !q ? `<a class="intro" href="#history" style="margin-left:0">🏛️ 역사 자료는 위 '역사 탐험관'에 모여 있어요</a>` : "";
+    html += `<section class="subject" style="${vars(s.n)}"><div class="shead"><span class="badge" aria-hidden="true">${s.icon}</span><h2>${esc(s.key)}</h2><span class="count">${list.length}</span>${hnote}${intro}</div>
       <div class="grid">${list.map(card).join("")}</div></section>`;
   }
   $("#list").innerHTML = html || `<p class="empty"><b>🙈</b>찾는 활동이 없어요. 다른 낱말로 찾아볼까요?</p>`;
+  renderTop();
 }
 $("#q").addEventListener("input", render);
 $("#theme").onclick = () => {

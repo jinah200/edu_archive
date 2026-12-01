@@ -191,6 +191,21 @@ footer{margin-top:44px;padding-block:22px 40px;border-top:3px dashed var(--line)
 .eralabel{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:8px 0 -4px;font-family:var(--display);font-size:20px;color:var(--s1)}
 .eralabel small{font-family:var(--body);font-size:13px;color:var(--muted)}
 
+/* 추천 사이트 (다른 선생님·기관이 만든 사이트) */
+.card.shared{border-style:dashed;border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+.card.shared::before{background:repeating-linear-gradient(90deg,var(--cl) 0 8px,var(--card) 8px 12px)}
+.card .ribbon{position:absolute;top:12px;right:12px;font-family:var(--display);font-size:12.5px;color:var(--c);background:var(--card);border:2px solid var(--c);border-radius:999px;padding:1px 9px;transform:rotate(4deg)}
+.siteface{display:grid;place-items:center;gap:2px;margin:0 0 6px;border-radius:14px;border:2px dashed var(--c);aspect-ratio:16/7;background:var(--cl);color:var(--c);text-align:center;padding:8px}
+.siteface b{font-size:40px;line-height:1}
+.siteface small{font-family:var(--display);font-size:14px;opacity:.85;word-break:break-all}
+.siteface + .top .tag{margin-top:0}
+.credit{margin-top:auto;padding:9px 11px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;line-height:1.5;color:var(--ink)}
+.credit div{display:flex;gap:6px;min-width:0}
+.credit span{flex:none;color:var(--muted)}
+.credit em{font-style:normal;min-width:0;overflow-wrap:anywhere}
+.card.shared .ext{margin-top:0;padding-top:4px}
+.shared-note{margin:0 0 14px;padding:10px 14px;border:2px dashed var(--line);border-radius:14px;background:var(--card);color:var(--muted);font-size:14.5px}
+
 @media (max-width:520px){
   .board{border-width:9px;padding-top:20px}
   .icon{width:50px;height:50px;font-size:26px}
@@ -229,7 +244,7 @@ footer{margin-top:44px;padding-block:22px 40px;border-top:3px dashed var(--line)
 <main class="wrap" id="list"></main>
 
 <footer class="wrap">
-  <span>✏️ 똑지나쌤의 오늘의 교실 · 수업 자료는 교육용으로 자유롭게 활용해 주세요.</span>
+  <span>✏️ 똑지나쌤의 오늘의 교실 · 수업 자료는 교육용으로 자유롭게 활용해 주세요.<br>🌐 '추천 사이트'는 다른 선생님과 기관이 만든 사이트예요. 저작권은 각 제작자에게 있어요.</span>
   <button class="theme" id="theme" type="button">🌙 화면 밝기 바꾸기</button>
 </footer>
 
@@ -245,7 +260,13 @@ const SUBJECTS = [
   {key:"생활·인성", n:7, icon:"💛"},
   {key:"수업도구", n:8, icon:"🧰"},
 ];
-const all = [...DATA.items, ...DATA.links];
+/* ── 추천 사이트: 다른 사람이 만든 유용한 웹사이트 ──
+   1) 구글 시트 '오늘의 교실 - 추천 사이트 등록표'에 한 줄 적으면 자동으로 들어와요.
+   2) 시트를 못 읽으면 data/shared-sites.json 의 목록을 대신 보여 줘요. */
+const SHARED_SHEET = {id:"15mC7wSpGTKAAfjY-tN8VWKTBeipwf0f8BBpTWpetbJc", sheet:"자료목록"};
+const SHARED_ICONS = {"사회":"🌏","국어·글쓰기":"📖","수학":"🔢","과학":"🔬","예체능":"🎨","창체·진로":"🌟","생활·인성":"💛","수업도구":"🧰"};
+let shared = [];
+const all = () => [...DATA.items, ...DATA.links, ...shared];
 const bySlug = Object.fromEntries(DATA.items.map(it=>[it.slug,it]));
 let current = "전체", era = "all";
 const $ = s => document.querySelector(s);
@@ -257,10 +278,31 @@ const stamps = (()=>{ try{ return JSON.parse(localStorage.getItem("oc-stamps")||
   const d = new Date(), days = "일월화수목금토";
   $("#today").textContent = `${d.getMonth()+1}월 ${d.getDate()}일 ${days[d.getDay()]}요일`;
 })();
-$("#stats").innerHTML = `<span><b>${DATA.items.length + DATA.featured.length}</b>개 활동</span><span><b>${DATA.history.length + DATA.extHistory.length}</b>개 역사 탐험</span><span><b>${SUBJECTS.length}</b>개 과목</span>`;
+function stats(){
+  $("#stats").innerHTML = `<span><b>${DATA.items.length + DATA.featured.length}</b>개 활동</span><span><b>${DATA.history.length + DATA.extHistory.length}</b>개 역사 탐험</span>${shared.length?`<span><b>${shared.length}</b>개 추천 사이트</span>`:""}<span><b>${SUBJECTS.length}</b>개 과목</span>`;
+}
+stats();
 
 function thumb(it){ return it.thumb ? `<span class="thumb"><img src="${esc(it.thumb)}" alt="" loading="lazy" width="640" height="400"></span>` : ""; }
+const host = u => { try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return ""; } };
+function sharedCard(it, i){
+  const tilt = ((i*37)%7-3)+"deg", hov = (i%2? .6 : -.6)+"deg";
+  const src = it.source || host(it.url);
+  return `<a class="card shared" href="${esc(it.url)}" target="_blank" rel="noopener" style="--tilt:${tilt};--hov:${hov}" title="${esc(it.title)} (새 창)">
+    <span class="ribbon">🌐 추천 사이트</span>
+    <span class="siteface" aria-hidden="true"><b>${esc(it.icon)}</b><small>${esc(host(it.url))}</small></span>
+    ${it.sub?`<div class="top"><span class="tag">${esc(it.sub)}</span></div>`:""}
+    <h3>${esc(it.title)}</h3>
+    ${it.desc?`<p>${esc(it.desc)}</p>`:""}
+    <div class="credit">
+      <div><span>👤 만든 사람</span><em>${esc(it.creator||"알 수 없음")}</em></div>
+      <div><span>📚 출처</span><em>${esc(src)}</em></div>
+    </div>
+    <div class="ext">↗ 새 창에서 열려요</div>
+  </a>`;
+}
 function card(it, i){
+  if (it.shared) return sharedCard(it, i);
   const tag = it.sub || (it.external ? "바로가기" : "");
   const target = it.external ? ' target="_blank" rel="noopener"' : "";
   const tilt = ((i*37)%7-3)+"deg", hov = (i%2? .6 : -.6)+"deg";
@@ -305,17 +347,18 @@ function renderTop(){
   $("#top").querySelectorAll(".era").forEach(b=>b.onclick=()=>{era=b.dataset.e;renderTop();});
 }
 function chips(){
-  const list = [{key:"전체",icon:"🏫"}, ...SUBJECTS];
+  const list = [{key:"전체",icon:"🏫"}, ...SUBJECTS, ...(shared.length?[{key:"추천 사이트",icon:"🌐"}]:[])];
   $("#chips").innerHTML = list.map(s=>`<button class="chip" type="button" aria-pressed="${s.key===current}" data-k="${esc(s.key)}" style="${s.n?vars(s.n):""}">${s.icon} ${esc(s.key)}</button>`).join("");
   $("#chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{current=b.dataset.k;chips();render();});
 }
 function render(){
   const q = $("#q").value.trim().toLowerCase();
-  const match = it => !q || [it.title,it.desc,it.sub,it.subject].join(" ").toLowerCase().includes(q);
-  let html = "";
+  const match = it => !q || [it.title,it.desc,it.sub,it.subject,it.creator,it.source].join(" ").toLowerCase().includes(q);
+  const onlyShared = current==="추천 사이트";
+  let html = onlyShared ? `<p class="shared-note" style="margin-top:22px">🌐 다른 선생님과 기관이 만든 유용한 사이트예요. 카드마다 <b>만든 사람</b>과 <b>출처</b>를 적어 두었어요.</p>` : "";
   for (const s of SUBJECTS){
-    if (current!=="전체" && current!==s.key) continue;
-    const list = all.filter(it=>it.subject===s.key && (q || !it.era) && match(it));
+    if (current!=="전체" && !onlyShared && current!==s.key) continue;
+    const list = all().filter(it=>it.subject===s.key && (q || !it.era) && (!onlyShared || it.shared) && match(it));
     if (!list.length) continue;
     const intro = DATA.intros[s.key] && !q ? `<a class="intro" href="${DATA.intros[s.key]}">이 과목 소개 보기 →</a>` : "";
     const hnote = s.key==="사회" && !q ? `<a class="intro" href="#history" style="margin-left:0">🏛️ 역사 자료는 위 '역사 탐험관'에 모여 있어요</a>` : "";
@@ -334,6 +377,43 @@ $("#theme").onclick = () => {
 };
 try{ const t = localStorage.getItem("oc-theme"); if (t) document.documentElement.dataset.theme = t; }catch(e){}
 chips(); render();
+
+/* 추천 사이트 불러오기 */
+const SHARED_KEYS = {title:["사이트 이름","이름","제목"], url:["주소(URL)","주소","URL","링크"], subject:["카테고리","과목"], sub:["세부 분류(선택)","세부 분류","세부"], desc:["한 줄 설명","설명"], creator:["제작자","만든 사람"], source:["출처"], icon:["아이콘(선택)","아이콘"]};
+function cleanShared(rows){
+  const seen = new Set(), out = [];
+  for (const r of rows){
+    const it = {}; for (const k in SHARED_KEYS) it[k] = String(r[k] ?? "").trim();
+    if (!it.title || !/^https?:\/\//i.test(it.url) || seen.has(it.url)) continue;
+    if (!SHARED_ICONS[it.subject]) it.subject = "수업도구";   // 카테고리가 비었거나 틀리면 '수업도구'로
+    it.icon = it.icon || SHARED_ICONS[it.subject];
+    it.shared = it.external = true; it.slug = "shared:"+it.url;
+    seen.add(it.url); out.push(it);
+  }
+  return out;
+}
+async function loadSheet(){
+  if (!SHARED_SHEET.id) throw 0;
+  const u = `https://docs.google.com/spreadsheets/d/${SHARED_SHEET.id}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(SHARED_SHEET.sheet)}`;
+  const t = await (await fetch(u)).text();
+  const j = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}")+1));
+  if (j.status !== "ok") throw 0;
+  const heads = j.table.cols.map(c=>String(c.label||"").trim());
+  const col = names => heads.findIndex(h=>names.includes(h));
+  const idx = Object.fromEntries(Object.entries(SHARED_KEYS).map(([k,n])=>[k,col(n)]));
+  if (idx.title<0 || idx.url<0) throw 0;
+  return j.table.rows.map(r=>Object.fromEntries(Object.entries(idx).map(([k,i])=>[k, i>=0 && r.c[i] ? (r.c[i].v ?? "") : ""])));
+}
+async function loadJSON(){
+  const j = await (await fetch("data/shared-sites.json", {cache:"no-cache"})).json();
+  return (j.sites||[]).map(s=>({title:s["사이트 이름"],url:s["주소"],subject:s["카테고리"],sub:s["세부 분류"],desc:s["한 줄 설명"],creator:s["제작자"],source:s["출처"],icon:s["아이콘"]}));
+}
+(async()=>{
+  let rows = [];
+  try{ rows = await loadSheet(); }catch(e){ try{ rows = await loadJSON(); }catch(e2){} }
+  shared = cleanShared(rows);
+  if (shared.length){ stats(); chips(); render(); }
+})();
 </script>
 
 </html>

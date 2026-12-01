@@ -448,6 +448,25 @@ const store = {
   set(k,v){ try{ v==null ? localStorage.removeItem(k) : localStorage.setItem(k,v); }catch(e){} },
 };
 const KEY = "oc-gh-key", PEND = "oc-shared-pending";
+/* 선생님 열쇠는 '열쇠 비밀번호'로 잠가서 이 브라우저에만 저장해요(AES-GCM). 비밀번호를 한 번 넣으면 브라우저를 닫을 때까지 열려 있어요. */
+const ss = { get(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ v==null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k,v); }catch(e){} } };
+const u8 = b => Uint8Array.from(atob(b), c=>c.charCodeAt(0)), b64u = a => btoa(String.fromCharCode(...new Uint8Array(a)));
+async function pwKey(pw, salt){
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2", salt, iterations:250000, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+}
+async function lockToken(token, pw){
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const c = await crypto.subtle.encrypt({name:"AES-GCM", iv}, await pwKey(pw, salt), new TextEncoder().encode(token));
+  store.set(KEY, JSON.stringify({v:1, s:b64u(salt), iv:b64u(iv), c:b64u(c)}));
+}
+async function unlockToken(pw){
+  const o = JSON.parse(store.get(KEY));
+  const t = await crypto.subtle.decrypt({name:"AES-GCM", iv:u8(o.iv)}, await pwKey(pw, u8(o.s)), u8(o.c));
+  return new TextDecoder().decode(t);
+}
+const token = () => ss.get(KEY);
+const hasLocked = () => { try{ return JSON.parse(store.get(KEY)||"null")?.v === 1; }catch(e){ return false; } };
 function applyShared(list){ shared = cleanShared((list||[]).map(fromKo)); stats(); chips(); render(); }
 (async()=>{
   let list = [];
@@ -460,7 +479,7 @@ function applyShared(list){ shared = cleanShared((list||[]).map(fromKo)); stats(
 /* GitHub에 저장하기 (선생님 열쇠 = GitHub 토큰) */
 const b64e = str => { let bin = ""; new TextEncoder().encode(str).forEach(x=>bin+=String.fromCharCode(x)); return btoa(bin); };
 const b64d = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")), c=>c.charCodeAt(0)));
-async function gh(path, opt={}, key=store.get(KEY)){
+async function gh(path, opt={}, key=token()){
   const r = await fetch(`https://api.github.com/repos/${REPO}${path}`, {cache:"no-store", ...opt,
     headers:{Accept:"application/vnd.github+json", Authorization:`Bearer ${key}`, ...(opt.body?{"Content-Type":"application/json"}:{})}});
   const j = await r.json().catch(()=>({}));
@@ -476,7 +495,7 @@ async function saveShared(change, message){
   store.set(PEND, JSON.stringify({t:Date.now(), sites:data.sites}));
   applyShared(data.sites);
 }
-const errText = e => e.status===401 ? "열쇠가 맞지 않거나 기한이 지났어요. 아래 '열쇠 다시 넣기'를 눌러 새 열쇠를 넣어 주세요."
+const errText = e => e.status===401 ? "열쇠가 맞지 않거나 기한이 지났어요. 아래 '열쇠 새로 넣기'를 눌러 새 열쇠를 넣어 주세요."
   : (e.status===403||e.status===404) ? "이 열쇠에는 오늘의 교실 저장소를 고칠 권한이 없어요. 열쇠를 만들 때 edu_archive 저장소와 Contents 'Read and write'를 골랐는지 확인해 주세요."
   : e.status===409 ? "동시에 다른 저장이 있었어요. 한 번만 더 눌러 주세요."
   : "인터넷 연결을 확인하고 다시 눌러 주세요. ("+e.message+")";
@@ -485,7 +504,21 @@ const errText = e => e.status===401 ? "열쇠가 맞지 않거나 기한이 지�
 const reg = $("#reg"), regIn = $("#reg-in");
 $("#addbtn").onclick = () => { drawReg(); reg.showModal(); };
 reg.addEventListener("click", e => { if (e.target === reg) reg.close(); });
-function drawReg(){ store.get(KEY) ? drawForm() : drawKey(); }
+function drawReg(){ token() ? drawForm() : hasLocked() ? drawUnlock() : drawKey(); }
+function drawUnlock(){
+  regIn.innerHTML = `${closeBtn}<h2 id="reg-h">🔒 열쇠 비밀번호</h2>
+  <p class="lead">이 컴퓨터에 선생님 열쇠가 잠겨 있어요. 열쇠 비밀번호를 넣으면 추천 사이트를 등록할 수 있어요.</p>
+  <form id="unform"><label class="full">열쇠 비밀번호<input id="pwin" type="password" autocomplete="current-password" required></label>
+    <p class="msg" id="umsg"></p>
+    <div class="row"><button class="linkbtn" id="keyreset" type="button">열쇠 새로 넣기</button><button class="btn go">열기</button></div></form>`;
+  $("#pwin").focus();
+  $("#unform").onsubmit = async e => {
+    e.preventDefault();
+    try{ ss.set(KEY, await unlockToken($("#pwin").value)); drawForm(); }
+    catch(err){ const m = $("#umsg"); m.className = "msg err"; m.textContent = "비밀번호가 달라요. 다시 넣어 주세요."; }
+  };
+  $("#keyreset").onclick = () => { store.set(KEY, null); ss.set(KEY, null); drawKey(); };
+}
 const closeBtn = `<button class="x" type="button" aria-label="닫기" onclick="this.closest('dialog').close()">✕</button>`;
 
 function drawKey(){
@@ -502,16 +535,18 @@ function drawKey(){
     <small>열쇠는 이 컴퓨터의 이 브라우저에만 저장돼요. 다른 사람에게 보여 주지 마세요.</small>
   </div>
   <form id="keyform"><label class="full">열쇠 붙여 넣기<input id="keyin" type="password" autocomplete="off" placeholder="github_pat_로 시작하는 글자" required></label>
+    <label class="full">열쇠 비밀번호 정하기 <small>다음부터는 열쇠 대신 이 비밀번호만 넣으면 돼요</small><input id="pwnew" type="password" autocomplete="new-password" required></label>
     <p class="msg" id="kmsg"></p>
     <div class="row"><button class="btn go" id="keybtn">열쇠 저장하기</button></div></form>`;
   $("#keyform").onsubmit = async e => {
     e.preventDefault();
-    const k = $("#keyin").value.trim(), m = $("#kmsg"), btn = $("#keybtn");
+    const k = $("#keyin").value.trim(), pw = $("#pwnew").value, m = $("#kmsg"), btn = $("#keybtn");
+    if (!pw){ m.className = "msg err"; m.textContent = "열쇠 비밀번호를 정해 주세요."; return; }
     btn.disabled = true; m.className = "msg ok"; m.textContent = "열쇠를 확인하고 있어요…";
     try{
       const j = await gh("", {}, k);
       if (!j.permissions || !j.permissions.push) throw Object.assign(new Error("no push"), {status:403});
-      store.set(KEY, k); drawForm();
+      await lockToken(k, pw); ss.set(KEY, k); drawForm();
     }catch(err){ m.className = "msg err"; m.textContent = errText(err); btn.disabled = false; }
   };
 }
@@ -535,7 +570,7 @@ function drawForm(){
   </form>
   <div class="mine"><h3>🌐 등록된 추천 사이트 (${shared.length})</h3>
     ${shared.length ? `<ul>${shared.map((s,i)=>`<li><span>${esc(s.icon)} ${esc(s.title)} · <small>${esc(s.subject)}</small></span><button type="button" data-i="${i}">지우기</button></li>`).join("")}</ul>` : `<small>아직 없어요.</small>`}
-    <p style="margin:12px 0 0;text-align:right"><button class="linkbtn" id="keyreset" type="button">열쇠 다시 넣기 / 이 컴퓨터에서 열쇠 지우기</button></p></div>`;
+    <p style="margin:12px 0 0;text-align:right"><button class="linkbtn" id="lock" type="button">🔒 잠그기</button> · <button class="linkbtn" id="keyreset" type="button">열쇠 새로 넣기 / 이 컴퓨터에서 지우기</button></p></div>`;
   const f = $("#regform"), m = $("#rmsg");
   const vals = () => Object.fromEntries(new FormData(f));
   const preview = () => { const v = vals(); const [it] = cleanShared([{...v, title:v.title||"사이트 이름", url:/^https?:\/\//i.test(v.url)?v.url:"https://example.com", subject:v.subject||"수업도구"}]); $("#pv").innerHTML = sharedCard(it, 0); $("#pv").setAttribute("style", vars(SUBJECTS.find(x=>x.key===it.subject).n)); };
@@ -563,7 +598,8 @@ function drawForm(){
       drawForm(); const m2 = $("#rmsg"); m2.className = "msg ok"; m2.textContent = `'${it.title}'을(를) 지웠어요.`;
     }catch(err){ m.className = "msg err"; m.textContent = errText(err); b.disabled = false; b.textContent = "지우기"; }
   });
-  $("#keyreset").onclick = () => { store.set(KEY, null); drawKey(); };
+  $("#keyreset").onclick = () => { store.set(KEY, null); ss.set(KEY, null); drawKey(); };
+  $("#lock").onclick = () => { ss.set(KEY, null); reg.close(); };
 }
 </script>
 

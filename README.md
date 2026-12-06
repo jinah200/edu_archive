@@ -21,5 +21,5 @@
 
 - 열쇠는 비밀번호로 잠가서 그 컴퓨터의 브라우저에만 저장돼요. 방문자에게는 보이지 않아요.
 - 방문자 등록은 Cloudflare 무료 서버에 저장돼요. 코드와 설정: [inbox-worker/README.md](inbox-worker/README.md)
-- 목록은 `data/shared-sites.json`에 저장돼요.
+- 선생님이 직접 등록한 목록은 `data/shared-sites.json`에 저장돼요.
 - 디자인(`_build/index.body.html`)만 고쳤을 때는 `python3 _build/rebuild_index.py`로 `index.html`을 다시 만들어요.

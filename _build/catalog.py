@@ -1,3 +1,4 @@
+import os
 # (원본파일, slug, 과목, 세부, 제목, 한줄설명, 비고)
 C = [
 ("사회/국토-여행-계획하기.html","korea-land-trip","사회","지리","신나는 우리 국토 탐험대","지형 스탬프를 모으며 국토 여행을 계획해요.",""),
@@ -10,6 +11,7 @@ C = [
 ("사회/임진왜란-때-활약한-인물-살펴보기.html","imjin-war-people","사회","역사","임진왜란 주요 인물","이순신, 곽재우, 권율, 사명대사를 살펴봐요.",""),
 ("사회/조선시대_인권탐구.html","joseon-dolsoe","사회","역사","조선에서 온 공노비, 돌쇠","시간여행자가 되어 조선의 신분제도를 탐구해요.","AI 대화 기능은 API 키가 필요해요"),
 ("사회/역사-교실.html","history-songs","사회","역사","노래와 함께 떠나는 한국사 여행","역사 노래와 유물로 한국사를 만나요.",""),
+(os.path.join(os.path.dirname(os.path.abspath(__file__)),"src/late-joseon-market.html"),"late-joseon-market","사회","역사","조선 후기 장터 나들이","풍속화·판소리·탈놀이·실학을 만나며 조선 후기 오일장을 둘러봐요.",""),
 ("사회/삼일운동.html","march-first","사회","역사","3.1운동 조사 활동지","전국으로 퍼진 3.1운동을 지역별로 조사해요.",""),
 ("사회/여성-독립운동가-인물카드-만들기.html","women-activists","사회","역사","여성 독립운동가 탐구 미션","여성 독립운동가 기록을 모아 인물카드를 만들어요.",""),
 ("사회/독립운동가-탐구.html","independence-activists","사회","역사","기억하며 기록하다","독립운동가의 생애를 탐구하고 초상화를 그려요.",""),
@@ -64,7 +66,7 @@ ICONS = {
 "hanja-today":"🀄","hanja-words":"✍️","eco-week":"🌍","school-violence-prevention":"🌳","speed-research":"🐆",
 "speed-safety":"🚗","natural-resources":"🌱","snowman":"⛄","art-appreciation":"🎨","pixel-blocks":"🧩",
 "class-logo-song":"🎤","o2-logo-songs":"🏆","minor-songs":"🎹","soccer-rules":"⚽","daily-humor":"😆",
-"career-pictogram":"🚸","friendship-bibimbap":"🍲",
+"career-pictogram":"🚸","friendship-bibimbap":"🍲","late-joseon-market":"🏮",
 "마음 쉼터":"🌼","조선 인물 인터뷰":"🎎","영상 감상 후기 남기기":"🎬","감정 기록기":"🌈",
 }
 

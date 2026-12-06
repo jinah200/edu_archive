@@ -27,4 +27,4 @@
    `{"ok":true,"service":"오늘의 교실 신청함"}` 이 보이면 성공! 이 주소를 Claude에게 알려 주세요.
    (`INBOX가 아직 연결되지 않았어요`가 보이면 5번을 다시 확인해요.)
 
-주소를 받으면 사이트 `index.html`의 `const INBOX = "";` 칸에 넣어서 신청서가 열려요.
+신청함 주소: `https://oc-inbox.jinah200kr.workers.dev` (index.html의 `const INBOX`에 들어 있어요).

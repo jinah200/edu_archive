@@ -43,7 +43,7 @@ def fix(html, slug):
     return html
 items=[]
 for src,slug,subj,sub,title,desc,note in C:
-    h=open(SRC+src,encoding="utf-8").read()
+    h=open(os.path.join(SRC,src),encoding="utf-8").read()
     open(OUT+f"apps/{slug}.html","w",encoding="utf-8").write(fix(h,slug))
     items.append(dict(slug=slug,subject=subj,sub=sub,title=title,desc=desc,note=note,icon=ICONS.get(slug,'📘'),url=f"apps/{slug}.html",thumb=th(slug),era=HMAP[slug][0] if slug in HMAP else None))
 intros={}

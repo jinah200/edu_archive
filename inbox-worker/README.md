@@ -20,7 +20,7 @@
 3. **서버(Worker) 만들기**: 왼쪽 메뉴 **Workers & Pages** → **Create application**(또는 **Create**) → **Start with Hello World!** →
    이름에 `oc-inbox` → **Deploy**.
 4. **코드 붙여 넣기**: 다 만들어지면 **Edit code** → 왼쪽 `worker.js` 안의 글을 모두 지우고(Ctrl+A → Delete),
-   [이 파일 worker.js](worker.js)의 내용을 전부 복사해 붙여 넣어요 → 오른쪽 위 **Deploy**.
+   [worker.js 파일](https://github.com/jinah200/edu_archive/blob/main/inbox-worker/worker.js)을 열어 오른쪽 위 **복사 버튼(Copy raw file)**으로 전부 복사해 붙여 넣어요 → 오른쪽 위 **Deploy**.
 5. **보관함 연결**: 서버 화면으로 돌아가 **Bindings**(또는 **Settings → Bindings**) → **Add binding** → **KV namespace** →
    **Variable name**에 `INBOX`(대문자), 아래 칸에서 `oc-inbox` 고르기 → **Add binding**(또는 **Deploy**).
 6. **확인**: 서버 화면에 보이는 주소(`https://oc-inbox.○○○.workers.dev`)를 눌러요.

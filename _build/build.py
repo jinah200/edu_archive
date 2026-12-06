@@ -36,6 +36,8 @@ def fix(html, slug):
             if n not in names: names.append(n)
         for i,n in enumerate(names,1):
             html=html.replace(n,f"작곡가{i}")
+    if 'rel="icon"' not in html and "</head>" in html.lower():   # 오늘의 교실 파비콘
+        i=html.lower().find("</head>"); html=html[:i]+'<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../images/icons/favicon.svg" type="image/svg+xml">\n'+html[i:]
     add=HOME_BTN+(hist_snippet(slug) if slug in HMAP else "")
     if "</body>" in html:
         i=html.rfind("</body>"); html=html[:i]+add+html[i:]

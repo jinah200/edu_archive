@@ -11,7 +11,7 @@ C = [
 ("사회/임진왜란-때-활약한-인물-살펴보기.html","imjin-war-people","사회","역사","임진왜란 주요 인물","이순신, 곽재우, 권율, 사명대사를 살펴봐요.",""),
 ("사회/조선시대_인권탐구.html","joseon-dolsoe","사회","역사","조선에서 온 공노비, 돌쇠","시간여행자가 되어 조선의 신분제도를 탐구해요.","AI 대화 기능은 API 키가 필요해요"),
 ("사회/역사-교실.html","history-songs","사회","역사","노래와 함께 떠나는 한국사 여행","역사 노래와 유물로 한국사를 만나요.",""),
-(os.path.join(os.path.dirname(os.path.abspath(__file__)),"src/late-joseon-market.html"),"late-joseon-market","사회","역사","조선 후기 장터 나들이","풍속화·판소리·탈놀이·실학을 만나며 조선 후기 오일장을 둘러봐요.",""),
+(os.path.join(os.path.dirname(os.path.abspath(__file__)),"src/modern-time-train.html"),"modern-time-train","사회","역사","근대 시간여행 열차","조선 후기에서 광복까지, 열차를 타고 역사의 역을 하나씩 들러요.",""),
 ("사회/삼일운동.html","march-first","사회","역사","3.1운동 조사 활동지","전국으로 퍼진 3.1운동을 지역별로 조사해요.",""),
 ("사회/여성-독립운동가-인물카드-만들기.html","women-activists","사회","역사","여성 독립운동가 탐구 미션","여성 독립운동가 기록을 모아 인물카드를 만들어요.",""),
 ("사회/독립운동가-탐구.html","independence-activists","사회","역사","기억하며 기록하다","독립운동가의 생애를 탐구하고 초상화를 그려요.",""),
@@ -66,7 +66,7 @@ ICONS = {
 "hanja-today":"🀄","hanja-words":"✍️","eco-week":"🌍","school-violence-prevention":"🌳","speed-research":"🐆",
 "speed-safety":"🚗","natural-resources":"🌱","snowman":"⛄","art-appreciation":"🎨","pixel-blocks":"🧩",
 "class-logo-song":"🎤","o2-logo-songs":"🏆","minor-songs":"🎹","soccer-rules":"⚽","daily-humor":"😆",
-"career-pictogram":"🚸","friendship-bibimbap":"🍲","late-joseon-market":"🏮",
+"career-pictogram":"🚸","friendship-bibimbap":"🍲","modern-time-train":"🚂",
 "마음 쉼터":"🌼","조선 인물 인터뷰":"🎎","영상 감상 후기 남기기":"🎬","감정 기록기":"🌈",
 }
 

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>근대 시간여행 열차</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+:root{
+  --paper:#fbf4e4; --hanji:#fffaf0; --ink:#3a3029; --muted:#7d6f63; --line:#e8dcc6;
+  --wood:#9b6a3c; --wood-d:#6e4521; --red:#c8433a; --blue:#2f5d8a; --green:#2f5d4e; --gold:#e0b93a; --gold-l:#fff3c4;
+  --display:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--body);color:var(--ink);line-height:1.6;padding-bottom:90px;
+  background:radial-gradient(circle at 12% 18%,rgba(155,106,60,.06) 0 2px,transparent 3px) 0 0/34px 34px,var(--paper)}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 16px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;margin:0}
+button{font:inherit;color:inherit}
+
+/* 머리판 */
+.head{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#2f4f6f,#22394f);color:#fdf6e3;border-radius:22px;padding:16px 20px;box-shadow:0 6px 0 #17283a;position:relative;overflow:hidden}
+.head::after{content:"";position:absolute;right:-30px;bottom:-30px;width:180px;height:180px;border-radius:50%;border:18px solid rgba(255,255,255,.06)}
+.head .big{font-size:58px;line-height:1}
+.head h1{font-size:clamp(26px,4.6vw,38px)}
+.head p{margin:2px 0 0;opacity:.92;font-size:15px}
+.ticket{margin-left:auto;background:#fdf1d0;color:#5a3e1c;border-radius:12px;padding:8px 14px;min-width:220px;position:relative;font-family:var(--display);text-align:center;
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 9px,#000 10px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 9px,#000 10px) right/51% 100% no-repeat;
+          mask:radial-gradient(circle at 0 50%,transparent 9px,#000 10px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 9px,#000 10px) right/51% 100% no-repeat}
+.ticket small{display:block;font-family:var(--body);font-size:12px;color:#8a6a40}
+.holes{display:flex;gap:5px;justify-content:center;margin:4px 0 0}
+.holes i{width:14px;height:14px;border-radius:50%;border:2px dashed #c9a46a}
+.holes i.on{border:none;background:#22394f;box-shadow:inset 0 0 0 3px #fdf1d0,0 0 0 2px #22394f}
+
+/* 철길 */
+.rail{position:relative;margin:18px 0 6px;padding:34px 10px 6px;overflow-x:auto}
+.track{position:relative;min-width:760px;height:74px}
+.track::before{content:"";position:absolute;left:20px;right:20px;top:26px;height:8px;border-top:3px solid #7a5a3a;border-bottom:3px solid #7a5a3a;
+  background:repeating-linear-gradient(90deg,#b48a5e 0 6px,transparent 6px 22px)}
+.st{position:absolute;top:14px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;border:none;background:none;cursor:pointer;padding:0;width:84px}
+.st .dot{width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid #b9a07c;display:flex;align-items:center;justify-content:center;font-size:13px;font-family:var(--display)}
+.st.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.st.cur .dot{border-color:var(--red);box-shadow:0 0 0 4px rgba(200,67,58,.2)}
+.st b{font-family:var(--display);font-weight:400;font-size:13px;line-height:1.1}
+.st small{font-size:11px;color:var(--muted)}
+.st:disabled{cursor:default;opacity:.55}
+.train{position:absolute;top:-30px;font-size:34px;transform:translateX(-50%) scaleX(-1);transition:left .9s cubic-bezier(.5,0,.3,1);pointer-events:none}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 6px 12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+
+/* 역 */
+.station{background:var(--hanji);border:2px solid var(--line);border-radius:22px;padding:18px 20px;box-shadow:0 5px 0 var(--line)}
+.sign{display:flex;align-items:stretch;border:3px solid #22394f;border-radius:12px;overflow:hidden;margin-bottom:14px;background:#fff}
+.sign .side{flex:1;padding:6px 10px;font-size:13px;color:var(--muted);display:flex;align-items:center}
+.sign .side.r{justify-content:flex-end}
+.sign .main{flex:2;background:#22394f;color:#fff;text-align:center;padding:6px 10px}
+.sign .main h2{font-size:26px;line-height:1.2}
+.sign .main small{opacity:.85}
+.year{display:inline-block;font-family:var(--display);font-size:20px;background:var(--gold-l);border:2px solid var(--gold);border-radius:999px;padding:0 14px;margin-bottom:6px}
+.era{display:inline-block;font-family:var(--display);font-size:14px;color:#fff;background:var(--c);border-radius:999px;padding:2px 12px;margin-left:6px;vertical-align:3px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:6px}
+.npc{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:8px 0}
+.npc .who{font-size:32px;line-height:1}
+.npc p{margin:0}
+.npc small{display:block;color:var(--muted);font-size:13px}
+.facts{margin:6px 0;padding:0;list-style:none}
+.facts li{position:relative;padding:6px 0 6px 26px;border-bottom:1px dashed var(--line)}
+.facts li::before{content:"🔸";position:absolute;left:0;top:6px}
+.word{background:var(--gold-l);border-radius:6px;padding:0 4px;font-weight:700}
+.more{display:inline-block;margin-top:6px;font-size:14px;color:var(--blue)}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.box h4{font-size:17px;margin-bottom:6px}
+.q{font-size:17px;margin:2px 0 10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fffdf8;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt.ok{background:#dcf5e8;border-color:#2e9a6a}
+.opt.no{background:#ffe4ec;border-color:#e0587a}
+.fb{margin-top:10px;font-size:15px}
+.btn{font-family:var(--display);font-size:17px;padding:9px 18px;border-radius:999px;border:2px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--green)}
+.btn.red{background:var(--red);border-color:var(--red)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.then{margin-top:12px;background:#f3ead7;border-radius:14px;padding:10px 12px;font-size:15px}
+.then b{font-family:var(--display);font-weight:400}
+
+/* 종착역: 순서 맞추기 + 일기 */
+.order{display:grid;gap:8px;margin:10px 0}
+.order button{text-align:left;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fffdf8;cursor:pointer;display:flex;gap:10px;align-items:center}
+.order button .n{width:28px;height:28px;flex:none;border-radius:50%;border:2px dashed #c9a46a;display:inline-flex;align-items:center;justify-content:center;font-family:var(--display)}
+.order button.picked{background:#e6f0fb;border-color:var(--blue);cursor:default}
+.order button.picked .n{border:none;background:var(--blue);color:#fff}
+.order button.bad{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+textarea{width:100%;min-height:72px;font:inherit;font-size:16px;padding:6px 12px;border:2px solid var(--line);border-radius:14px;color:var(--ink);resize:vertical;
+  background:#fff linear-gradient(transparent 31px,#eee3cf 32px) 0 6px/100% 32px;line-height:32px}
+label{display:block;margin:12px 0 4px;font-family:var(--display);font-size:16px}
+.saved{color:var(--green);font-size:14px}
+
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:60;background:var(--green);color:#fff;font-family:var(--display);font-size:18px;padding:10px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+@media (max-width:720px){
+  .head{flex-wrap:wrap}.ticket{margin-left:0;width:100%}
+  .grid{grid-template-columns:1fr}
+  .sign .side{display:none}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .head,.rail,.legend,.toast,.noprint{display:none!important}
+  .station{border:none;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <span class="big" aria-hidden="true">🚂</span>
+    <div>
+      <h1>근대 시간여행 열차</h1>
+      <p>조선 후기에서 출발해 광복까지! 역사의 역을 하나씩 들르며 우리나라가 어떻게 바뀌었는지 알아봐요.</p>
+    </div>
+    <div class="ticket" aria-live="polite">
+      🎫 시간여행 승차권
+      <div class="holes" id="holes"></div>
+      <small id="holeText">역마다 문제를 맞히면 표에 구멍을 뚫어 줘요</small>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="역 노선도">
+    <div class="track" id="track"><span class="train" id="train" aria-hidden="true">🚂</span></div>
+  </nav>
+  <div class="legend">
+    <span style="--c:#b98552">조선 후기</span><span style="--c:#c8433a">개항기</span><span style="--c:#7a5bb5">대한제국</span><span style="--c:#2f5d8a">일제강점기</span><span style="--c:#2e9a6a">광복</span>
+  </div>
+
+  <main class="station" id="station" aria-live="polite"></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var KEY = "oc-modern-time-train";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+  var S = load(); S.p = S.p || {}; S.d = S.d || {}; S.cur = S.cur || 0;
+  function $(s){ return document.querySelector(s); }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function srch(q){ return "https://search.naver.com/search.naver?where=kdic&query=" + encodeURIComponent(q); }
+  var ERA = { late:["조선 후기","#b98552"], open:["개항기","#c8433a"], empire:["대한제국","#7a5bb5"], jp:["일제강점기","#2f5d8a"], free:["광복","#2e9a6a"] };
+
+  /* 역 아홉 곳 */
+  var T = [
+    { name:"수원 화성역", short:"수원 화성", year:"1796년", era:"late",
+      npc:["👑","정조 임금","\"백성이 편안하게 살 수 있는 새 도시를 만들고 싶구나. 실학자 정약용이 만든 거중기 덕분에 성을 빨리 쌓았느니라.\""],
+      facts:["<b>정조</b>는 수원에 <span class='word'>화성</span>을 쌓았어요(1794~1796년). 지금은 유네스코 세계유산이에요.",
+             "<b>정약용</b>이 설계한 <b>거중기</b>로 무거운 돌을 쉽게 들어 올렸어요.",
+             "농업과 상업이 발달하고, 풍속화·판소리·탈놀이·한글 소설 같은 <b>서민 문화</b>가 꽃피었어요."],
+      then:"장터에서는 상평통보라는 엽전으로 물건을 사고, 사람들은 전기수가 읽어 주는 「홍길동전」을 들으며 웃고 울었어요.",
+      q:["정약용이 설계해 수원 화성을 쌓을 때 무거운 돌을 들어 올린 기구는?",["측우기","거중기","혼천의","앙부일구"],1], more:"수원 화성" },
+    { name:"척화비역", short:"척화비", year:"1871년", era:"open",
+      npc:["🧓","흥선 대원군","\"서양 오랑캐와 화친하는 것은 나라를 파는 일이다! 전국에 척화비를 세워라.\""],
+      facts:["프랑스(1866년, <b>병인양요</b>)와 미국(1871년, <b>신미양요</b>)의 군함이 강화도로 쳐들어왔어요.",
+             "<b>흥선 대원군</b>은 서양과 교류하지 않겠다는 <span class='word'>통상 수교 거부 정책</span>을 펼쳤어요.",
+             "그 뜻을 새긴 <b>척화비</b>를 전국 곳곳에 세웠어요."],
+      then:"척화비에는 '서양 오랑캐가 쳐들어오는데 싸우지 않는 것은 화친하자는 것이고, 화친을 주장하는 것은 나라를 파는 것이다'라는 글이 새겨졌어요.",
+      q:["흥선 대원군이 서양과 교류하지 않겠다는 뜻을 새겨 전국에 세운 비석은?",["광개토대왕릉비","척화비","독립문","진흥왕 순수비"],1], more:"척화비" },
+    { name:"강화도 조약역", short:"개항", year:"1876년", era:"open",
+      npc:["⚓","강화도 어부","\"일본 군함 운요호가 나타나더니, 결국 조약을 맺고 항구를 열게 되었다네. 우리에게 불리한 조약이라는데…\""],
+      facts:["조선은 일본과 <span class='word'>강화도 조약</span>을 맺고 부산·원산·인천 항구를 열었어요(<b>개항</b>).",
+             "일본 사람이 조선에서 죄를 지어도 조선 법으로 벌하지 못하는 등 조선에 불리한 <b>불평등 조약</b>이었어요.",
+             "이후 미국·영국 등 여러 나라와도 조약을 맺으며 새로운 문물이 들어오기 시작했어요."],
+      then:"개항한 항구에는 외국 배와 낯선 물건이 들어왔어요. 사람들은 석유 등잔, 성냥, 서양 옷감을 신기하게 바라보았어요.",
+      q:["1876년 조선이 일본과 맺어 처음으로 항구를 연 불평등 조약은?",["강화도 조약","을사늑약","한일 병합 조약","정미 7조약"],0], more:"강화도 조약" },
+    { name:"동학 농민 운동역", short:"동학 농민", year:"1894년", era:"open",
+      npc:["🌾","녹두 장군 전봉준","\"탐관오리를 몰아내고 외세를 물리쳐 백성이 편히 사는 세상을 만들자!\""],
+      facts:["관리들의 횡포와 외국 세력 때문에 살기 힘들어진 농민들이 <span class='word'>동학 농민 운동</span>을 일으켰어요.",
+             "키가 작아 '녹두 장군'이라 불린 <b>전봉준</b>이 농민군을 이끌었어요.",
+             "농민군은 전주성을 차지하고 잘못된 제도를 고치자고 요구했지만, 일본군에게 패했어요."],
+      then:"'새야 새야 파랑새야 녹두밭에 앉지 마라~' 하는 노래는 전봉준과 농민군을 그리워하며 불렀다고 전해져요.",
+      q:["동학 농민 운동을 이끌어 '녹두 장군'이라고 불린 사람은?",["김옥균","전봉준","최익현","홍범도"],1], more:"동학 농민 운동" },
+    { name:"대한제국역", short:"대한제국", year:"1897년", era:"empire",
+      npc:["🤴","고종 황제","\"우리는 어느 나라에도 기대지 않는 자주독립국이다. 나라 이름을 대한제국이라 하고, 나는 황제가 되노라.\""],
+      facts:["<b>고종</b>은 환구단에서 황제 자리에 오르고 나라 이름을 <span class='word'>대한제국</span>이라고 바꾸었어요.",
+             "1899년 서울에 <b>전차</b>가 달리고, 우리나라 첫 철도인 <b>경인선</b>(노량진~제물포)이 놓였어요.",
+             "전등·전화·우체국·서양식 학교와 병원이 생겨 생활 모습이 크게 바뀌었어요."],
+      then:"처음 전차를 본 사람들은 '쇠 당나귀'라고 부르며 구경하러 몰려들었대요. 바로 우리 열차의 할아버지예요! 🚃",
+      q:["1897년 고종이 황제가 되어 새로 정한 나라 이름은?",["대한민국","대한제국","조선","고려"],1], more:"대한제국" },
+    { name:"국권 피탈역", short:"나라를 빼앗김", year:"1905~1910년", era:"jp",
+      npc:["😢","서울의 선비","\"을사년에 외교권을 빼앗기더니, 경술년에는 끝내 나라를 빼앗겼구나… 그래도 우리는 포기하지 않을 것이다!\""],
+      facts:["1905년 일본은 <span class='word'>을사늑약</span>을 강제로 맺어 대한제국의 외교권을 빼앗았어요.",
+             "사람들은 의병을 일으키고, <b>국채 보상 운동</b>(1907년)으로 나라 빚을 갚으려 했어요. <b>안중근</b>은 1909년 하얼빈에서 이토 히로부미를 처단했어요.",
+             "1910년 일본은 결국 대한제국의 국권을 빼앗았어요(<b>국권 피탈</b>). 이때부터 35년 동안 일제강점기가 이어졌어요."],
+      then:"국채 보상 운동 때 남자들은 담배를 끊고, 여자들은 반지와 비녀를 내놓아 나랏빚을 갚는 데 보탰어요.",
+      q:["1905년 일본이 강제로 맺어 대한제국의 외교권을 빼앗은 조약은?",["강화도 조약","을사늑약","정전 협정","시모노세키 조약"],1], more:"을사늑약" },
+    { name:"3·1 운동역", short:"3·1 운동", year:"1919년", era:"jp",
+      npc:["🙋‍♀️","아우내 장터의 학생","\"대한 독립 만세! 태극기를 숨겨 와서 장터 사람들에게 나눠 주었어요.\""],
+      facts:["1919년 3월 1일, 민족 대표들이 <b>독립 선언서</b>를 발표하고 전국에서 <span class='word'>대한 독립 만세</span>를 외쳤어요.",
+             "학생, 농민, 상인 등 남녀노소 모두가 참여했고, <b>유관순</b>은 천안 아우내 장터에서 만세 운동을 이끌었어요.",
+             "3·1 운동을 계기로 중국 상하이에 <b>대한민국 임시 정부</b>가 세워졌어요."],
+      then:"만세 운동은 두 달 넘게 이어지며 나라 밖 만주, 연해주, 미국까지 퍼져 나갔어요.",
+      q:["3·1 운동을 계기로 1919년 중국 상하이에 세워진 것은?",["대한민국 임시 정부","통감부","조선 총독부","독립 협회"],0], more:"3·1 운동" },
+    { name:"독립 전쟁역", short:"탄압과 저항", year:"1920~1940년대", era:"jp",
+      npc:["🧑‍🏫","조선어 학회 선생님","\"학교에서 우리말을 못 쓰게 하고 이름까지 일본식으로 바꾸라 하는구나. 우리말 사전을 꼭 지켜 내야 한다!\""],
+      facts:["1920년 <b>홍범도</b>(봉오동 전투)와 <b>김좌진</b>(청산리 대첩)이 이끄는 독립군이 일본군을 크게 물리쳤어요.",
+             "일제는 우리말과 글을 못 쓰게 하고, 이름을 일본식으로 바꾸게(<span class='word'>창씨개명</span>) 하는 등 민족 말살 정책을 펼쳤어요.",
+             "조선어 학회는 우리말 사전을 만들며 한글을 지켰고, 임시 정부는 <b>한국광복군</b>(1940년)을 만들어 광복을 준비했어요."],
+      then:"그때 학교에서는 우리말을 쓰면 벌을 받았어요. 그래서 몰래 집에서 한글을 배우는 아이들도 있었어요.",
+      q:["일제가 우리 민족의 이름을 일본식으로 바꾸게 한 정책은?",["창씨개명","국채 보상","단발령","토지 개혁"],0], more:"민족 말살 정책" },
+    { name:"광복역", short:"광복", year:"1945년", era:"free",
+      npc:["🎉","광복을 맞은 할머니","\"해방이다! 이제 우리말로 마음껏 노래하고, 우리 이름을 되찾았어!\""],
+      facts:["1945년 8월 15일, 우리나라는 일제의 지배에서 벗어나 <span class='word'>광복</span>을 맞았어요.",
+             "광복은 수많은 독립운동가들이 나라 안팎에서 끝까지 싸운 노력의 결과이기도 해요.",
+             "8월 15일은 '빛을 되찾은 날'이라는 뜻의 <b>광복절</b>로 지금도 기념하고 있어요."],
+      then:"사람들은 숨겨 두었던 태극기를 꺼내 들고 거리로 나와 \"만세!\"를 외쳤어요.",
+      q:["우리나라가 광복을 맞은 날은?",["3월 1일","6월 25일","8월 15일","10월 9일"],2], more:"광복절" }
+  ];
+  var N = T.length;
+
+  /* 종착역 순서 맞추기 (정답 순서대로 적어 두고 섞어서 보여 줘요) */
+  var ORDER = [["🏯","수원 화성을 쌓아요"],["⚓","강화도 조약으로 항구를 열어요"],["🌾","동학 농민 운동이 일어나요"],["🤴","대한제국을 세워요"],["📜","3·1 운동이 일어나요"],["🎉","광복을 맞아요"]];
+
+  function punched(){ return T.filter(function(_, i){ return S.p[i]; }).length; }
+  function unlocked(i){ return i === 0 || S.p[i - 1] || S.p[i]; }
+
+  var toastT;
+  function toast(t){ var el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function(){ el.classList.remove("show"); }, 2200); }
+
+  function pos(i){ return (4 + i * (92 / (N - 1))) + "%"; }
+  function drawRail(){
+    $("#holes").innerHTML = T.map(function(t, i){ return '<i class="' + (S.p[i] ? "on" : "") + '" title="' + esc(t.name) + '"></i>'; }).join("");
+    var n = punched();
+    $("#holeText").textContent = n === N ? "🎊 모든 역 통과! 종착역 활동을 해 보세요" : n + " / " + N + "개 역 통과";
+    var tr = $("#track");
+    tr.querySelectorAll(".st").forEach(function(e){ e.remove(); });
+    T.forEach(function(t, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "st" + (S.p[i] ? " done" : "") + (S.cur === i ? " cur" : "");
+      b.style.left = pos(i); b.disabled = !unlocked(i);
+      b.title = unlocked(i) ? t.name : "앞 역의 문제를 먼저 풀어요";
+      b.innerHTML = '<span class="dot" style="' + (S.p[i] ? "" : "border-color:" + ERA[t.era][1]) + '">' + (S.p[i] ? "✓" : i + 1) + '</span><b>' + esc(t.short) + '</b><small>' + esc(t.year) + '</small>';
+      b.onclick = function(){ go(i); };
+      tr.appendChild(b);
+    });
+    $("#train").style.left = pos(S.cur === N ? N - 1 : S.cur);
+  }
+
+  function go(i){ S.cur = i; save(); drawRail(); i === N ? drawEnd() : drawStation(i); var r = document.querySelector(".st.cur"); if (r && r.scrollIntoView) r.scrollIntoView({block:"nearest", inline:"center"}); }
+
+  function drawStation(i){
+    var t = T[i], prev = T[i - 1], next = T[i + 1], e = ERA[t.era];
+    $("#station").innerHTML =
+      '<div class="sign"><div class="side">' + (prev ? "← " + esc(prev.short) : "출발역") + '</div><div class="main"><h2>' + esc(t.name) + '</h2><small>' + (i + 1) + '번째 역</small></div><div class="side r">' + (next ? esc(next.short) + " →" : "종착역 →") + '</div></div>' +
+      '<span class="year">🕰️ ' + esc(t.year) + '</span><span class="era" style="--c:' + e[1] + '">' + e[0] + '</span>' +
+      '<div class="grid"><div>' +
+        '<div class="npc"><span class="who" aria-hidden="true">' + t.npc[0] + '</span><p><small>' + esc(t.npc[1]) + '</small>' + esc(t.npc[2]) + '</p></div>' +
+        '<ul class="facts">' + t.facts.map(function(f){ return "<li>" + f + "</li>"; }).join("") + '</ul>' +
+        '<div class="then"><b>👀 그때 그 시절</b><br>' + esc(t.then) + '</div>' +
+        '<a class="more" href="' + srch(t.more) + '" target="_blank" rel="noopener">🔎 백과사전에서 「' + esc(t.more) + '」 더 알아보기</a>' +
+      '</div><div><div class="box"><h4>🎫 승차권 문제</h4><div class="q">' + esc(t.q[0]) + '</div><div class="opts">' +
+        t.q[1].map(function(o, k){ return '<button class="opt" type="button" data-k="' + k + '">' + esc(o) + '</button>'; }).join("") +
+      '</div><div class="fb" id="fb">' + (S.p[i] ? "✔ 이미 통과한 역이에요. 다시 풀어 봐도 좋아요." : "") + '</div>' +
+      '<div class="row" id="goRow"' + (S.p[i] ? "" : " hidden") + '><button class="btn red" type="button" id="goNext">' + (next ? "🚂 다음 역 「" + esc(next.short) + "」으로 출발" : "🏁 종착역으로!") + '</button></div>' +
+      '</div></div></div>';
+    document.querySelectorAll(".opt").forEach(function(el){
+      el.onclick = function(){
+        var right = +el.dataset.k === t.q[2];
+        if (!right){ el.classList.add("no"); el.disabled = true; $("#fb").textContent = "❌ 다시 생각해 볼까요? 왼쪽 설명에 힌트가 있어요."; return; }
+        document.querySelectorAll(".opt").forEach(function(x){ x.disabled = true; }); el.classList.add("ok");
+        var first = !S.p[i]; S.p[i] = 1; save(); drawRail();
+        $("#fb").textContent = first ? "⭕ 정답! 승차권에 구멍을 뚫었어요. 🎫" : "⭕ 정답이에요!";
+        $("#goRow").hidden = false;
+        if (first) toast("🎫 " + t.short + " 통과! (" + punched() + "/" + N + ")");
+      };
+    });
+    var g = $("#goNext"); if (g) g.onclick = function(){ go(i + 1); window.scrollTo({top:0, behavior:"smooth"}); };
+  }
+
+  function drawEnd(){
+    var mix = ORDER.map(function(o, k){ return [k, o]; }).sort(function(){ return Math.random() - .5; }), step = 0;
+    $("#station").innerHTML =
+      '<div class="sign"><div class="side">← 광복</div><div class="main"><h2>🏁 종착역: 오늘</h2><small>시간여행을 마치고 돌아왔어요</small></div><div class="side r">2026년</div></div>' +
+      '<div class="box noprint"><h4>🧩 시간 순서대로 놓아 볼까요?</h4><p style="margin:0">먼저 일어난 일부터 차례대로 눌러요.</p><div class="order" id="order">' +
+        mix.map(function(m){ return '<button type="button" data-k="' + m[0] + '"><span class="n"></span>' + m[1][0] + " " + esc(m[1][1]) + '</button>'; }).join("") +
+      '</div><div class="fb" id="ofb"></div></div>' +
+      '<h3 style="margin-top:18px;font-size:22px">📔 시간여행 일기</h3>' +
+      '<label for="d1">1. 가장 기억에 남는 역과 그 까닭은?</label><textarea id="d1" placeholder="예) 대한제국역. 처음 전차가 달린 모습이 신기했기 때문이다."></textarea>' +
+      '<label for="d2">2. 내가 그 시대 사람이었다면 무엇을 했을까요?</label><textarea id="d2" placeholder="예) 국채 보상 운동에 용돈을 보탰을 것이다."></textarea>' +
+      '<label for="d3">3. 오늘날 우리가 독립운동가들에게 하고 싶은 말은?</label><textarea id="d3"></textarea>' +
+      '<div class="row noprint"><button class="btn" type="button" id="saveD">💾 저장하기</button><button class="btn ghost" type="button" id="printD">🖨️ 인쇄하기</button><button class="btn ghost" type="button" id="reset">↺ 처음 역부터 다시</button><span class="saved" id="savedMsg"></span></div>';
+    document.querySelectorAll("#order button").forEach(function(b){
+      b.onclick = function(){
+        if (b.classList.contains("picked")) return;
+        if (+b.dataset.k === step){
+          b.classList.add("picked"); b.querySelector(".n").textContent = ++step;
+          $("#ofb").textContent = step === ORDER.length ? "👏 완벽해요! 조선 후기부터 광복까지의 흐름을 꿰뚫었어요." : "⭕ 맞아요! 그다음은?";
+        } else { b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); $("#ofb").textContent = "🤔 그 일은 조금 뒤에 일어났어요. 노선도를 떠올려 봐요!"; }
+      };
+    });
+    ["d1","d2","d3"].forEach(function(k){ $("#" + k).value = S.d[k] || ""; });
+    $("#saveD").onclick = function(){ ["d1","d2","d3"].forEach(function(k){ S.d[k] = $("#" + k).value; }); save(); $("#savedMsg").textContent = "✔ 이 기기에 저장했어요"; setTimeout(function(){ $("#savedMsg").textContent = ""; }, 2500); };
+    $("#printD").onclick = function(){ window.print(); };
+    $("#reset").onclick = function(){ S = { p:{}, d:{}, cur:0 }; save(); go(0); toast("🚂 출발역으로 돌아왔어요!"); };
+  }
+
+  // 종착역 버튼: 모든 역을 통과하면 노선 끝에 나타나요
+  var endBtn = document.createElement("button");
+  endBtn.type = "button"; endBtn.className = "btn red"; endBtn.style.cssText = "display:block;margin:0 0 14px auto";
+  endBtn.textContent = "🏁 종착역 활동 하러 가기";
+  endBtn.onclick = function(){ go(N); };
+  document.querySelector(".legend").after(endBtn);
+  var _draw = drawRail;
+  drawRail = function(){ _draw(); endBtn.style.display = (punched() < N || S.cur === N) ? "none" : "block"; };
+
+  if (S.cur > N || (S.cur === N && punched() < N) || (S.cur < N && !unlocked(S.cur))) S.cur = 0;
+  go(S.cur);
+})();
+</script>
+</body>
+</html>

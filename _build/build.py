@@ -59,7 +59,7 @@ body=open(os.path.join(D,"index.body.html"),encoding="utf-8").read()
 featured=[dict(slug=sl,title=t,url=u,icon=ic,desc=d,tag=tg,thumb=th(sl),external=True) for sl,t,u,ic,d,tg in FEATURED]
 eras=[dict(key=k,name=n,icon=ic,span=sp) for k,n,ic,sp in ERAS]
 history=[dict(slug=sl) for sl in HORDER]
-ext_hist=[dict(slug="chosun-talk",title="조선 타임머신 톡",url="https://chosunchat.ai.studio/",icon="🏯",desc="조선 27대 임금님과 대화하며 실록 속 역사를 배워요.",era="joseon",thumb=th("chosun-talk"),external=True,sub="AI 대화")]
+ext_hist=[]  # 외부 역사 앱 (조선 타임머신 톡은 2026-12 작동 중단으로 삭제)
 data=json.dumps(dict(items=items,intros=intros,links=links,featured=featured,eras=eras,history=HORDER,extHistory=ext_hist),ensure_ascii=False)
 body=body.replace("/*DATA*/null",data)
 open(OUT+"index.html","w",encoding="utf-8").write('<!doctype html>\n<html lang="ko">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'+body+'\n</html>\n')

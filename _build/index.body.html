@@ -184,6 +184,26 @@ footer{margin-top:44px;padding-block:22px 40px;border-top:3px dashed var(--line)
 .fcard p{margin:0;padding:0 4px;color:var(--muted);font-size:15.5px}
 .fcard .go{align-self:flex-start;margin:4px 4px 0;font-family:var(--display);font-size:16px;color:#fff;background:var(--c);border-radius:999px;padding:7px 16px}
 
+/* 마음쉼터 크게 소개하기 (맨 위 추천 자리) */
+.spot-wrap .fhead h2{color:var(--s7);word-break:keep-all}
+.spot{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center;padding:clamp(14px,2.4vw,24px);border:4px solid var(--c);border-radius:32px;text-decoration:none;color:var(--ink);
+  background:radial-gradient(circle at 92% 12%,#fff6c9 0 70px,transparent 71px),linear-gradient(135deg,var(--cl),var(--card) 70%);box-shadow:0 8px 0 var(--c);transition:transform .15s ease}
+.spot:hover{transform:translateY(-4px) rotate(-.4deg)}
+.spot::after{content:"🌼";position:absolute;right:18px;bottom:12px;font-size:34px;opacity:.85;transform:rotate(12deg)}
+.spot-img{display:block;aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:3px solid var(--c);background:var(--cl)}
+.spot-img img{display:block;width:100%;height:100%;object-fit:cover}
+.spot-emoji{display:grid;place-items:center;height:100%;font-size:90px}
+.spot-body{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.spot-badge{font-family:var(--display);font-size:15px;color:#fff;background:#e0587a;border-radius:10px;padding:4px 12px;transform:rotate(-3deg)}
+.spot-title{font-family:var(--display);font-size:clamp(32px,4.6vw,46px);line-height:1.15;color:var(--c)}
+.spot-lead{font-size:17px;line-height:1.65;word-break:keep-all}
+.spot-pills{display:flex;flex-wrap:wrap;gap:8px}
+.spot-pills span{font-size:14.5px;background:var(--card);border:2px dashed var(--c);border-radius:999px;padding:4px 12px}
+.spot-go{margin-top:4px;font-family:var(--display);font-size:20px;color:#fff;background:var(--c);border-radius:999px;padding:10px 24px;box-shadow:0 4px 0 rgba(0,0,0,.18);animation:spotPulse 2.4s ease-in-out infinite}
+@keyframes spotPulse{50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.spot-go{animation:none}}
+@media (max-width:720px){.spot-wrap .fhead h2{font-size:25px}.spot{grid-template-columns:1fr}.spot::after{display:none}.spot-go{align-self:stretch;text-align:center}}
+
 /* 역사 탐험관 */
 .hist{margin-top:30px;padding:24px clamp(14px,3vw,30px) 28px;background:var(--card);border:3px solid var(--s1);border-radius:28px;box-shadow:0 6px 0 var(--s1l);--c:var(--s1);--cl:var(--s1l)}
 .hist .fhead h2{color:var(--s1)}
@@ -385,13 +405,29 @@ function card(it, i){
     ${it.external ? `<div class="ext">↗ 새 창에서 열려요</div>` : ""}
   </a>`;
 }
-const FCOLORS = {"maeum":7, "chosun-talk":1, "socrates-talk":3};
+const FCOLORS = {"maeum":7};
+const SPOT = {maeum:{badge:"🌼 오늘의 추천", head:"🌿 잠깐 쉬어 가요, 마음쉼터", lead:"마음이 복잡한 날, 속상한 날, 기분 좋은 날 모두 괜찮아요. 숲속 마을에 들러 오늘의 마음을 편하게 들려주세요.",
+  pills:["🏡 숲속 마을에서 내 모습 꾸미기","💬 오늘의 마음 털어놓기","🤗 누구에게나 열려 있는 쉼터"], go:"마음쉼터 들어가기"}};
+function spotlight(f){
+  const sp = SPOT[f.slug] || {badge:"✨ 오늘의 추천", head:"✨ "+f.title, lead:"", pills:[], go:"바로 열기"};
+  return `<section class="feature spot-wrap" aria-labelledby="f-h"><div class="fhead"><h2 id="f-h">${esc(sp.head)}</h2></div>
+  <a class="spot" href="${esc(f.url)}" target="_blank" rel="noopener" style="${vars(FCOLORS[f.slug]||7)}">
+    <span class="spot-img">${f.thumb?`<img src="${esc(f.thumb)}" alt="" width="640" height="400">`:`<span class="spot-emoji" aria-hidden="true">${f.icon}</span>`}</span>
+    <span class="spot-body">
+      <span class="spot-badge">${esc(sp.badge)}</span>
+      <span class="spot-title"><span aria-hidden="true">${f.icon}</span> ${esc(f.title)}</span>
+      <span class="spot-lead">${esc(sp.lead||f.desc)}</span>
+      ${sp.pills.length?`<span class="spot-pills">${sp.pills.map(x=>`<span>${esc(x)}</span>`).join("")}</span>`:""}
+      <span class="spot-go">${esc(sp.go)} ↗</span>
+    </span></a></section>`;
+}
 function featured(){
-  return `<section class="feature" aria-labelledby="f-h"><div class="fhead"><h2 id="f-h">✨ 새로 나온 AI 친구들</h2><span class="new">NEW</span><p>똑지나쌤이 새로 만든 대화형 앱이에요. 눌러서 바로 만나 보세요!</p></div>
-  <div class="fgrid">${DATA.featured.map((f,i)=>`<a class="fcard" href="${esc(f.url)}" target="_blank" rel="noopener" style="${vars(FCOLORS[f.slug]||2)};--hov:${i%2?.6:-.6}deg">
+  if (!DATA.featured.length) return "";
+  const [first, ...rest] = DATA.featured;
+  return spotlight(first) + (rest.length ? `<section class="feature" aria-label="새로 나온 앱"><div class="fgrid">${rest.map((f,i)=>`<a class="fcard" href="${esc(f.url)}" target="_blank" rel="noopener" style="${vars(FCOLORS[f.slug]||2)};--hov:${i%2?.6:-.6}deg">
     ${thumb(f)}
     <div class="ft"><span class="ficon" aria-hidden="true">${f.icon}</span><h3>${esc(f.title)}</h3><span class="ftag">${esc(f.tag)}</span></div>
-    <p>${esc(f.desc)}</p><span class="go">바로 열기 ↗</span></a>`).join("")}</div></section>`;
+    <p>${esc(f.desc)}</p><span class="go">바로 열기 ↗</span></a>`).join("")}</div></section>` : "");
 }
 function historyBox(){
   const got = DATA.history.filter(s=>stamps[s]).length;

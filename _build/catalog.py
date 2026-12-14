@@ -70,6 +70,4 @@ ICONS = {
 
 FEATURED = [
  ("maeum","마음쉼터","https://jinah200.github.io/maeum/","🌼","숲속 마을에서 내 모습을 꾸미고, 오늘의 마음을 편하게 털어놓는 온라인 마음쉼터예요.","생활·인성"),
- ("chosun-talk","조선 타임머신 톡","https://chosunchat.ai.studio/","🏯","1대 태조부터 27대 순종까지, 조선 임금님과 직접 대화하며 실록 속 역사를 배워요.","역사"),
- ("socrates-talk","소크라테스 톡","https://socratess123.ai.studio/","🦉","소크라테스와 묻고 답하며 내 생각을 깊고 단단하게 키워요.","생각·토론"),
 ]
